@@ -44,7 +44,6 @@ const vendorsData = [
 ];
 
 function buildAssetsData(
-  userIds: number[],
   categoryIds: number[],
   vendorIds: number[],
 ) {
@@ -61,7 +60,6 @@ function buildAssetsData(
       modelNumber: `MDL-${2000 + i}`,
       specifications: `Config level ${i}, warranty 2 years`,
       imageUrl: `https://example.com/assets/asset-${i}.png`,
-      assignedToId: userIds[index % userIds.length],
       categoryId: categoryIds[index % categoryIds.length],
       vendorId: vendorIds[index % vendorIds.length],
     };
@@ -102,12 +100,24 @@ async function main() {
   });
 
   const assetsData = buildAssetsData(
-    users.map((u) => u.id),
     categories.map((c) => c.id),
     vendors.map((v) => v.id),
   );
 
   await prisma.asset.createMany({ data: assetsData });
+
+  const assets = await prisma.asset.findMany({
+    where: { name: { in: assetsData.map((asset) => asset.name) } },
+    select: { id: true },
+    orderBy: { id: "asc" },
+  });
+
+  await prisma.assetAssignment.createMany({
+    data: assets.map((asset, index) => ({
+      assetId: asset.id,
+      userId: users[index % users.length].id,
+    })),
+  });
 
   console.log("Seed completed successfully.");
 }
