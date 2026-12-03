@@ -1,4 +1,4 @@
-import * as categoryService from "./category.services";
+import * as categoryService from "./category.services.js";
 
 export const getAllCategories = async (req: any, res: any) => {
   try {

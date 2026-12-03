@@ -2,3 +2,5 @@
 DATABASE_URL="mysql://USER:PASSWORD@localhost:3306/assets_management"
 PORT=
 NODE_ENV=
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_EXPIRES_IN=7d

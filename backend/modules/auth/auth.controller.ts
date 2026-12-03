@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
-import { signToken, verifyToken } from "../../utils/jwt";
-import { prisma } from "../../lib/prisma";
+import { signToken, verifyToken } from "../../utils/jwt.js";
+import { prisma } from "../../lib/prisma.js";
 
 export async function login(req: any, res: any) {
   const { email, password } = req.body;
@@ -10,7 +10,9 @@ export async function login(req: any, res: any) {
   }
 
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) return res.status(401).json({ message: "Invalid credentials" });
+  if (!user?.password) {
+    return res.status(401).json({ message: "Invalid credentials" });
+  }
 
   const valid = await bcrypt.compare(password, user.password);
   if (!valid) return res.status(401).json({ message: "Invalid credentials" });

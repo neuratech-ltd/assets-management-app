@@ -1,4 +1,4 @@
-import * as assetService from "./asstets.services";
+import * as assetService from "./asstets.services.js";
 
 export const getAllAssets = async (req: any, res: any) => {
   try {

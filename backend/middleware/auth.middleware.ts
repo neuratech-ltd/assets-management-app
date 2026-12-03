@@ -1,4 +1,4 @@
-import { verifyToken } from "../utils/jwt";
+import { verifyToken } from "../utils/jwt.js";
 
 const requireAuth = (req: any, res: any, next: any) => {
   const token = req.cookies?.token || req.headers?.authorization;

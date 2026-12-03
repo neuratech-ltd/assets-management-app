@@ -1,6 +1,6 @@
 import "dotenv/config";
-import { app, prisma } from "./app";
-import routes from "./routes/index";
+import { app, prisma } from "./app.js";
+import routes from "./routes/index.js";
 
 const PORT = process.env.PORT || 3001;
 

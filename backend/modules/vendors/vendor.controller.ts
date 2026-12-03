@@ -1,4 +1,4 @@
-import * as vendorService from "./vendor.services";
+import * as vendorService from "./vendor.services.js";
 
 export const getAllVendors = async (req: any, res: any) => {
   try {
