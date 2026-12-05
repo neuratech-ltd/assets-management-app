@@ -2,5 +2,7 @@
 DATABASE_URL="mysql://USER:PASSWORD@localhost:3306/assets_management"
 PORT=
 NODE_ENV=
+# Public frontend origin, for example https://ams.example.com
+FRONTEND_URL=http://localhost:3000
 JWT_SECRET=replace-with-a-long-random-secret
 JWT_EXPIRES_IN=7d

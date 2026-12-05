@@ -3,7 +3,18 @@ import { prisma } from "./lib/prisma.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
-const allowedOrigins = ["http://localhost:3000", "http://192.168.68.125:3000"];
+const frontendUrl = process.env.FRONTEND_URL?.trim();
+const frontendOrigin = frontendUrl ? new URL(frontendUrl).origin : undefined;
+
+if (process.env.NODE_ENV === "production" && !frontendOrigin) {
+  throw new Error("FRONTEND_URL must be set in production");
+}
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://192.168.68.125:3000",
+  ...(frontendOrigin ? [frontendOrigin] : []),
+];
 
 const app: express.Application = express();
 app.use(
