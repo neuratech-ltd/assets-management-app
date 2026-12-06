@@ -22,7 +22,7 @@ export async function middleware(req: NextRequest) {
   if (!isAuthed && !isPublicPath) {
     return NextResponse.redirect(new URL('/login', req.url))
   }
-  if (isAuthed && req.nextUrl.pathname === '/login') {
+  if (isAuthed && (req.nextUrl.pathname === '/' || req.nextUrl.pathname === '/login')) {
     return NextResponse.redirect(new URL('/dashboard', req.url))
   }
   return NextResponse.next()
