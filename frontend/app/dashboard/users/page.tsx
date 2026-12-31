@@ -4,16 +4,23 @@ import React from 'react'
 import { useGetUsersApi } from '@/services/react-query/hooks/useUsersApi'
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
-import { PlusCircleIcon } from 'lucide-react'
+import { ArrowLeftIcon, PlusCircleIcon } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 const UsersPage = () => {
   const { data: users = [], isLoading: loading, error } = useGetUsersApi()
+
+  const router = useRouter()
   return (
     <main className="min-h-screen p-6">
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Users</h1>
-          <Button>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" onClick={() => router.push('/dashboard')}>
+              <ArrowLeftIcon /> Back
+            </Button>
+          </div>
+          <Button onClick={() => router.push('/dashboard/users/new')} size="sm">
             <PlusCircleIcon /> Add new
           </Button>
         </div>
@@ -33,7 +40,17 @@ const UsersPage = () => {
             <TableBody>
               {users.length > 0 ? (
                 users.map((user) => (
-                  <TableRow key={user.id}>
+                  <TableRow
+                    key={user.id}
+                    className="cursor-pointer hover:bg-muted/50"
+                    onClick={() => router.push(`/dashboard/users/${user.id}`)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        router.push(`/dashboard/users/${user.id}`)
+                      }
+                    }}
+                  >
                     <TableCell className="font-medium">{user.id}</TableCell>
                     <TableCell>{user.fullName}</TableCell>
                     <TableCell>{user.designation ?? '—'}</TableCell>

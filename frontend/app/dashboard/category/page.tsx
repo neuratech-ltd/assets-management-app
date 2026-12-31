@@ -4,17 +4,24 @@ import React from 'react'
 import { useGetCategoryApi } from '@/services/react-query/hooks/useCategoryApi'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
-import { PlusCircleIcon } from 'lucide-react'
+import { ArrowLeftIcon, PlusCircleIcon } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 const CategoryPage = () => {
   const { data: categories = [], isLoading: loading, error } = useGetCategoryApi()
+
+  const router = useRouter()
 
   return (
     <main className="min-h-screen p-6">
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Categories</h1>
-          <Button>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" onClick={() => router.push('/dashboard')}>
+              <ArrowLeftIcon /> Back
+            </Button>
+          </div>
+          <Button size="sm" onClick={() => router.push('/dashboard/category/new')}>
             <PlusCircleIcon /> Add new
           </Button>
         </div>
@@ -31,7 +38,17 @@ const CategoryPage = () => {
             <TableBody>
               {categories.length > 0 ? (
                 categories.map((category) => (
-                  <TableRow key={category.id}>
+                  <TableRow
+                    key={category.id}
+                    className="cursor-pointer hover:bg-muted/50"
+                    onClick={() => router.push(`/dashboard/category/${category.id}`)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        router.push(`/dashboard/category/${category.id}`)
+                      }
+                    }}
+                  >
                     <TableCell className="font-medium">{category.id}</TableCell>
                     <TableCell>{category.name}</TableCell>
                     <TableCell>{category.description ?? '—'}</TableCell>

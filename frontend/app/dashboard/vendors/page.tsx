@@ -1,20 +1,26 @@
 'use client'
 
-import React from 'react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useGetVendorApi } from '@/services/react-query/hooks/useVendorApi'
 import { Button } from '@/components/ui/button'
-import { PlusCircleIcon } from 'lucide-react'
+import { ArrowLeftIcon, PlusCircleIcon } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 const VendorsPage = () => {
   const { data: vendors = [], isLoading: loading, error } = useGetVendorApi()
+
+  const router = useRouter()
 
   return (
     <main className="min-h-screen p-6">
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Vendors</h1>
-          <Button>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" onClick={() => router.push('/dashboard')}>
+              <ArrowLeftIcon /> Back
+            </Button>
+          </div>
+          <Button size="sm" onClick={() => router.push('/dashboard/vendors/new')}>
             <PlusCircleIcon /> Add new
           </Button>
         </div>
@@ -31,7 +37,17 @@ const VendorsPage = () => {
             <TableBody>
               {vendors.length > 0 ? (
                 vendors.map((vendor) => (
-                  <TableRow key={vendor.id}>
+                  <TableRow
+                    key={vendor.id}
+                    className="cursor-pointer hover:bg-muted/50"
+                    onClick={() => router.push(`/dashboard/vendors/${vendor.id}`)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        router.push(`/dashboard/vendors/${vendor.id}`)
+                      }
+                    }}
+                  >
                     <TableCell className="font-medium">{vendor.id}</TableCell>
                     <TableCell>{vendor.name}</TableCell>
                     <TableCell>{vendor.contactInfo ?? '—'}</TableCell>

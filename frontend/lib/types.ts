@@ -5,11 +5,12 @@ export interface User {
   email: string
   fullName: string
   designation: string
-  joiningDate: string
+  joiningDate: Date | null
   employeeId: string
+  password?: string
   createdAt: string
   updatedAt: string
-  // password is intentionally omitted — never send/receive it in list/read responses
+  assetAssignments?: AssetAssignment[]
 }
 
 export interface AssetCategory {
@@ -26,6 +27,7 @@ export interface Vendor {
   contactInfo?: string | null
   createdAt: string
   updatedAt: string
+  assets?: Asset[]
 }
 
 export interface Asset {
@@ -34,18 +36,37 @@ export interface Asset {
   description?: string | null
   type?: string | null
   price?: number | null
-  purchaseDate?: string | null
+  quantity?: number | null
+  purchaseDate?: Date | null
   modelNumber?: string | null
   specifications?: string | null
   imageUrl?: string | null
-  assignedToId?: number | null
   categoryId: number
   vendorId: number
   createdAt: string
   updatedAt: string
 
-  // // Populated when the API includes relations (e.g. ?include=vendor,category,assignedTo)
-  // vendor?: Vendor
-  // category?: AssetCategory
-  // assignedTo?: User | null
+  vendor?: Vendor
+  category?: AssetCategory
+  assignments?: AssetAssignment[]
+}
+
+export interface AssetAssignment {
+  id: number
+  assetId: number
+  userId: number
+  assignedAt: string
+  returnedAt?: string | null
+  createdAt: string
+  updatedAt: string
+
+  asset?: Asset
+  user?: User
+}
+
+export interface AssetInput extends Omit<
+  Asset,
+  'id' | 'createdAt' | 'updatedAt' | 'vendor' | 'category' | 'assignments'
+> {
+  assignedUserIds?: number[]
 }
